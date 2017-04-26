@@ -1,7 +1,7 @@
 ... yes, you read it right!
 
 
-# Introduction
+## Introduction
 
 A few of server ops don't know, but you can set up something like bzip2 does in Source games for a fast download url. Thanks to the 2013 engine update and Steam moving it's web engine to Chromium Embedded Framework this becomes possible!
 
@@ -11,7 +11,7 @@ In Source games (such as TF2 and CSS), a request is made from game to the webser
 
 In GoldSrc it's a little different because we will use CEF web engine for this task. [We are going to use a feature that browsers already does when a user visit a site](https://en.wikipedia.org/wiki/HTTP_compression) since CEF is a client browser engine. In any trouble, [Google is your friend](http://lmgtfy.com/?q=HTTP+Compression).
 
-I made flowchart to show how GoldSrc download system works:
+I made a flowchart to show how GoldSrc download system works:
 
 ![GoldSrc Download System flow chart](https://puu.sh/sDwhf/2e9542972e.png)
 <p align="center">(This flow chart is old and are going to be replaced later)</p>
@@ -21,5 +21,9 @@ I made flowchart to show how GoldSrc download system works:
 * A webserver capable of customizing configs (either via .htaccess, similar or direct editing webserver config files)
 * Rewrite module support or similar
 * GZIP module support
-* 7-zip or any file compressor (for compressing files with gzip)
+* 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
+
+
+
+_- Work in Progress_
