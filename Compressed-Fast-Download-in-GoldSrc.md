@@ -18,9 +18,17 @@ I made a flowchart to show how GoldSrc download system works:
 
 
 # Requirements
-* A webserver capable of customizing configs (either via .htaccess, similar or direct editing webserver config files)
-* Rewrite module support or similar
-* GZIP module support
+
+Apache Web Server:
+* Custom config support, either via .htaccess or direct editing webserver config files
+* Rewrite module support (mod_rewrite)
+* GZIP module support (mod_deflate)
+* Headers module support (mod_headers)
+
+NGINX (non reverse proxy mode):
+_TODO_
+
+General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
 
