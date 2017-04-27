@@ -1,7 +1,7 @@
 ... yes, you read it right!
 
 
-## Introduction
+# Introduction
 
 A few of server ops don't know, but you can set up something like bzip2 does in Source games for a fast download url. Thanks to the 2013 engine update and Steam moving it's web engine to Chromium Embedded Framework this becomes possible!
 
