@@ -1,7 +1,7 @@
 # Introduction
 Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine servers is common these days, just upload files to a webhost and set url path in server.cfg _sv_downloadurl_.
 
-For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file. For GoldSrc, being a 1998 game engine, unfortunately we don't have such feature, but there is a way to do!
+For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file. For GoldSrc, being a 1998 game engine, unfortunately don't have such feature, but there is a way to do!
 
 In 2013, Valve has started to port GoldSrc Engine to Linux, updating various elements including the http engine used by GoldSrc and they were accepting feature requests as well.
 
