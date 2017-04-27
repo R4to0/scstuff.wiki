@@ -79,7 +79,7 @@ Add this to your .htaccess or Apache config files:
     # Do stuff if requested file extension is .svenzip
     # Change it if you modified in RewriteCond
     <FilesMatch .svenzip$>
-    	# Set svenzip mimetype. Change it if you modified in RewriteCond
+    	# Set svenzip mimetype.
     	ForceType application/octet-stream
     
     	<IfModule mod_headers.c>
