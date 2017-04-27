@@ -4,6 +4,8 @@
 # Introduction
 A few of server ops don't know, but you can set up something like bzip2 does in Source games for a fast download url. Thanks to the 2013 engine update and Steam moving it's web engine to Chromium Embedded Framework this becomes possible!
 
+And the final result is: Faster downloads for everyone!
+
 
 # How works
 In Source games (such as TF2 and CSS), a request is made from game to the webserver while acquiring custom files from server, for every single file. First, the game tries to get a file in bz2 format (eg.: maps/vsh_something.bsp.bz2) and if fails, fallback to standard format (eg.: maps/vsh_something.bsp), and if fail again the game ignores file.
@@ -30,7 +32,7 @@ _TODO_
 General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
-# Pre-compressing files to save CPU
+# Pre-compressing files to save CPU and disk space
 It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **svenzip.bat** with notepad or similar, then drag files over your .bat file.
 
     @Echo Off
@@ -54,6 +56,40 @@ For Linux users, you can use the following bash script
     TODO
 
 # Serving pre-compressed files
+Add this to your .htaccess or Apache config files:
 
+    ### START SVENCOOP COMPRESSION SETUP ###
+    # Add this to your .htaccess or your .conf webserver files
+    # If pre-compressed files does not exist,
+    # apache will fallback to standard file extensions!
+    
+    <IfModule mod_rewrite.c>
+    # Enable rewrite engine
+    RewriteEngine on
+    
+    # Make sure the browser supports gzip encoding before we send it
+    # without it, Content-Type will be "application/x-gzip"
+    # We use svenzip to avoid conflict with other formats, feel free to change if you want
+    # just don't forger to change in FilesMatch and ForceType directives as well
+    RewriteCond %{HTTP:Accept-Encoding} \b(x-)?gzip\b
+    RewriteCond %{REQUEST_FILENAME}.svenzip -s
+    RewriteRule ^(.+) $1.svenzip [L]
+    </IfModule>
+    
+    # Do stuff if requested file extension is .svenzip
+    # Change it if you modified in RewriteCond
+    <FilesMatch .svenzip$>
+    	# Set svenzip mimetype. Change it if you modified in RewriteCond
+    	ForceType application/octet-stream
+    
+    	<IfModule mod_headers.c>
+    	# REQUIRED! Send gzip response.
+    	# In other words: tell to the client that file is gzipped
+    	Header set Content-Encoding gzip
+    	</IfModule>
+    </FilesMatch>
+    ### END SVENCOOP COMPRESSION SETUP ###
+
+# Conclusion
 
 _- Work in Progress_
