@@ -56,6 +56,7 @@ For Linux users, you can use the following bash script
     TODO
 
 # Serving pre-compressed files
+You have to compress all files previously. If compressed files does not exists, the webserver will send non-compressed files, unless if set it up to compress on the fly (not recommended).
 Add this to your .htaccess or Apache config files:
 
     ### START GOLDSRC COMPRESSION SETUP ###
