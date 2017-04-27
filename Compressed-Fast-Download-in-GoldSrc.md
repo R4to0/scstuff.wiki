@@ -3,7 +3,7 @@ Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine serv
 
 For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file. For GoldSrc, being a 1998 game engine, unfortunately we don't have such feature, but there is a way to do!
 
-In 2013, Valve has started to port GoldSrc Engine to Linux, updating various elements including the http engine used by GoldSrc and they was accepting feature requests as well.
+In 2013, Valve has started to port GoldSrc Engine to Linux, updating various elements including the http engine used by GoldSrc and they were accepting feature requests as well.
 
 Opened a feature request (https://github.com/ValveSoftware/halflife/issues/922) requesting bzip2 support, but instead, Alfred replied:
 
