@@ -1,0 +1,104 @@
+# Introduction
+Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine servers is common these days, just upload files to a webhost and set url path in server.cfg _sv_downloadurl_.
+
+For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file. For GoldSrc, being a 1998 game engine, unfortunately we don't have such feature, but there is a way to do!
+
+In 2013, Valve has started to port GoldSrc Engine to Linux, updating various elements including the http engine used by GoldSrc and they was accepting feature requests as well.
+
+Opened a feature request (https://github.com/ValveSoftware/halflife/issues/922) requesting bzip2 support, but instead, Alfred replied:
+
+    The download client supports gzip content type, so just setup your download host to gzip files in your served folder.
+
+With further researching, I found that GoldSrc is using Steam process to download files from _fastdl_ enabled servers, and Steam uses Chromium Embedded Framework, the same web engine used by Google Chrome browser, supporting almost every browser features, including gzip content encoding as well.
+
+
+# How it Works
+We are going to use the [same technique used to compress website pages](https://betterexplained.com/articles/how-to-optimize-your-site-with-gzip-compression/), since CEF supports it and everything is being transparent to the final user. If you want to know how this works, [Google is your friend](http://lmgtfy.com/?q=HTTP+Compression).
+
+This flowchart explains how GoldSrc download system currently works:
+
+![GoldSrc Download System flow chart](https://puu.sh/sDwhf/2e9542972e.png)
+<p align="center">(Picture 1: GoldSrc download system)</p>
+
+
+# Requirements
+
+This setup is different for each webserver software, so we will focus on three [major web servers](https://w3techs.com/technologies/overview/web_server/all) for now: 
+
+Apache Web Server:
+* Custom config support, either via .htaccess or direct editing webserver config files
+* Rewrite module support (mod_rewrite)
+* GZIP module support (mod_deflate)
+* Headers module support (mod_headers)
+
+NGINX (non reverse proxy mode):
+_TODO_
+
+IIS (Windows only):
+_TODO_
+
+General:
+* 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
+
+# Pre-compressing files to save CPU and disk space
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **svenzip.bat** with notepad or similar, then drag files over your .bat file.
+
+    @Echo Off
+    :Start
+    If [%1==[ Goto :EOF
+    PushD %~pd1
+    "C:\Program Files\7-Zip\7z.exe" u -tgzip -mx=9 "%~nx1".svenzip %1
+    rem WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
+    rem If you don't want this, change 'del %1' to 'rem del %1'
+    if exist "%~nx1".svenzip (
+        del "%1"
+    ) else (
+        echo "Compression failed! File %1"
+    )
+    Shift
+    PopD
+    Goto Start
+
+For Linux users, you can use the following bash script
+
+    TODO
+
+# Serving pre-compressed files
+You have to compress all files previously. If compressed files does not exists, the webserver will send non-compressed files, unless if set it up to compress on the fly (not recommended).
+Add this to your .htaccess or Apache config files:
+
+    ### START GOLDSRC COMPRESSION SETUP ###
+    # Add this to your .htaccess or your .conf webserver files
+    # If pre-compressed files does not exist,
+    # apache will fallback to standard file extensions!
+    
+    <IfModule mod_rewrite.c>
+    # Enable rewrite engine
+    RewriteEngine on
+    
+    # Make sure the browser supports gzip encoding before we send it
+    # without it, Content-Type will be "application/x-gzip"
+    # We use svenzip to avoid conflict with other formats, feel free to change if you want
+    # just don't forger to change in FilesMatch and ForceType directives as well.
+    RewriteCond %{HTTP:Accept-Encoding} \b(x-)?gzip\b
+    RewriteCond %{REQUEST_FILENAME}.svenzip -s
+    RewriteRule ^(.+) $1.svenzip [L]
+    </IfModule>
+    
+    # Do stuff if requested file extension is .svenzip
+    # Change it if you modified in RewriteCond
+    <FilesMatch .svenzip$>
+    	# Set svenzip mimetype.
+    	ForceType application/octet-stream
+    
+    	<IfModule mod_headers.c>
+    	# REQUIRED! Send gzip response.
+    	# In other words: tell to the client that file is gzipped
+    	Header set Content-Encoding gzip
+    	</IfModule>
+    </FilesMatch>
+    ### END GOLDSRC COMPRESSION SETUP ###
+
+# Conclusion
+
+_- Work in Progress_
