@@ -58,7 +58,7 @@ For Linux users, you can use the following bash script
 # Serving pre-compressed files
 Add this to your .htaccess or Apache config files:
 
-    ### START SVENCOOP COMPRESSION SETUP ###
+    ### START GOLDSRC COMPRESSION SETUP ###
     # Add this to your .htaccess or your .conf webserver files
     # If pre-compressed files does not exist,
     # apache will fallback to standard file extensions!
@@ -70,7 +70,7 @@ Add this to your .htaccess or Apache config files:
     # Make sure the browser supports gzip encoding before we send it
     # without it, Content-Type will be "application/x-gzip"
     # We use svenzip to avoid conflict with other formats, feel free to change if you want
-    # just don't forger to change in FilesMatch and ForceType directives as well
+    # just don't forger to change in FilesMatch and ForceType directives as well.
     RewriteCond %{HTTP:Accept-Encoding} \b(x-)?gzip\b
     RewriteCond %{REQUEST_FILENAME}.svenzip -s
     RewriteRule ^(.+) $1.svenzip [L]
@@ -88,7 +88,7 @@ Add this to your .htaccess or Apache config files:
     	Header set Content-Encoding gzip
     	</IfModule>
     </FilesMatch>
-    ### END SVENCOOP COMPRESSION SETUP ###
+    ### END GOLDSRC COMPRESSION SETUP ###
 
 # Conclusion
 
