@@ -22,17 +22,17 @@ This flowchart explains how GoldSrc download system currently works:
 
 
 # Requirements
-
 This setup is different for each webserver software, so we will focus on three [major web servers](https://w3techs.com/technologies/overview/web_server/all) for now: 
 
 Apache Web Server:
-* Custom config support, either via .htaccess or direct editing webserver config files
+* Custom config support via .htaccess or direct editing webserver config files
 * Rewrite module support (mod_rewrite)
 * GZIP module support (mod_deflate)
 * Headers module support (mod_headers)
 
 NGINX (non reverse proxy mode):
-_TODO_
+* Direct editing webserver config files
+* GZIP module support (ngx_http_gzip_static_module)
 
 IIS (Windows only):
 _TODO_
@@ -41,16 +41,16 @@ General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
 # Pre-compressing files to save CPU and disk space
-It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **svenzip.bat** with notepad or similar, then drag files over your .bat file.
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **gz.bat** with notepad or similar, then drag files over your .bat file.
 
     @Echo Off
     :Start
     If [%1==[ Goto :EOF
     PushD %~pd1
-    "C:\Program Files\7-Zip\7z.exe" u -tgzip -mx=9 "%~nx1".svenzip %1
+    "C:\Program Files\7-Zip\7z.exe" u -tgzip -mx=9 "%~nx1".gz %1
     rem WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
     rem If you don't want this, change 'del %1' to 'rem del %1'
-    if exist "%~nx1".svenzip (
+    if exist "%~nx1".gz (
         del "%1"
     ) else (
         echo "Compression failed! File %1"
@@ -78,17 +78,19 @@ Add this to your .htaccess or Apache config files:
     
     # Make sure the browser supports gzip encoding before we send it
     # without it, Content-Type will be "application/x-gzip"
-    # We use svenzip to avoid conflict with other formats, feel free to change if you want
-    # just don't forger to change in FilesMatch and ForceType directives as well.
+    # We use original gz extensions, feel free to change if you want
+    # just don't forger to change in FilesMatch and ForceType directives
+	# as well renaming all files.
     RewriteCond %{HTTP:Accept-Encoding} \b(x-)?gzip\b
-    RewriteCond %{REQUEST_FILENAME}.svenzip -s
-    RewriteRule ^(.+) $1.svenzip [L]
+    RewriteCond %{REQUEST_FILENAME}.gz -s
+    RewriteRule ^(.+) $1.gz [L]
     </IfModule>
     
-    # Do stuff if requested file extension is .svenzip
+    # Do stuff if requested file extension is .gz
     # Change it if you modified in RewriteCond
-    <FilesMatch .svenzip$>
-    	# Set svenzip mimetype.
+    <FilesMatch .gz$>
+    	# Set gz mimetype. This is needed to avoid problems
+		# with certain files such as txt files
     	ForceType application/octet-stream
     
     	<IfModule mod_headers.c>
@@ -98,6 +100,8 @@ Add this to your .htaccess or Apache config files:
     	</IfModule>
     </FilesMatch>
     ### END GOLDSRC COMPRESSION SETUP ###
+
+# Serving files with on-the-fly compression
 
 # Conclusion
 
