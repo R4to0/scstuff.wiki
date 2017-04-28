@@ -1,0 +1,143 @@
+# Introduction
+Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine servers is common these days, just upload files to a webhost and set url path in server.cfg _sv_downloadurl_.
+
+For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file. For GoldSrc, being a 1998 game engine, unfortunately don't have such feature, but there is a way to do it!
+
+In 2013, Valve has started to port GoldSrc Engine to Linux, updating various elements including the http engine used by GoldSrc and they were accepting feature requests as well.
+
+I have opened a feature request (https://github.com/ValveSoftware/halflife/issues/922) requesting bzip2 support, but instead, Alfred replied:
+
+    The download client supports gzip content type, so just setup your download host to gzip files in your served folder.
+
+With further researching, I found that GoldSrc is using Steam process to download files from _fastdl_ enabled servers, and Steam uses Chromium Embedded Framework, the same web engine used by Google Chrome browser, supporting almost every browser features, including gzip content encoding as well.
+
+
+# How it Works
+We are going to use the [same technique used to compress website pages](https://betterexplained.com/articles/how-to-optimize-your-site-with-gzip-compression/), since CEF supports it and everything is being transparent to the final user. If you want to know how this works, [Google is your friend](http://lmgtfy.com/?q=HTTP+Compression).
+
+This flowchart explains how GoldSrc download system currently works:
+
+![GoldSrc Download System flow chart](https://puu.sh/sDwhf/2e9542972e.png)
+<p align="center">(Picture 1: GoldSrc download system)</p>
+
+
+# Requirements
+This setup is different for each webserver software, so we will focus on three [major web servers](https://w3techs.com/technologies/overview/web_server/all) for now: 
+
+Apache Web Server:
+* Custom config support via .htaccess or direct editing webserver config files
+* Rewrite module support (mod_rewrite)
+* GZIP module support (mod_deflate)
+* Headers module support (mod_headers)
+
+NGINX (non reverse proxy mode):
+* Direct editing webserver config files
+* GZIP module support (ngx_http_gzip_static_module)
+
+IIS (Windows only):
+_TODO_
+
+General:
+* 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
+
+# Pre-compressing files to save CPU and disk space
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **gz.bat** with notepad or similar, then drag files over your .bat file.
+
+    @echo off
+    setlocal disabledelayedexpansion
+    :: Drag n drop your folders and files over this script
+    
+    :: If you want to use custom extensions, change this
+    set extension=gz
+    :: Make sure this is pointed to a 7zip binary
+    set compressor="C:\Program Files\7-Zip\7z.exe"
+    :: Check if 7zip binary exists
+    if not exist %compressor% (
+    	echo Error: compressor not found. Open this script with notepad and set 7zip path.
+    	pause
+    	exit
+    )
+    :Start
+    :: Use single input dir/file at time
+    pushd %~pd1
+    :: If input is empty, go to end of file (ends script)
+    if [%1==[ goto :EOF
+    :: If input is a directory
+    if exist %1\* (
+    	:: Enumerate files in every folder and compress
+    	for /r %1 %%g in (*.*) do (
+    		set file="%%g"
+    		goto compression
+    	)
+    ) else (
+    :: if input is a file
+    set file=%1
+    goto compression
+    )
+    
+    :: Compression process
+    :compression
+    %compressor% u -tgzip -mx=9 %file%.%extension% %file% -x!*%extension%
+    if exist %file%.%extension% (
+    	:: WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
+    	:: If you don't want this, add 'rem' before these commands
+    	echo WARNING! DELETING ORIGIN FILE %file%
+    	:: remove read only flag
+    	attrib -R %file%
+    	:: Delete file!!!
+    	del %file%
+    	) else ( 
+    	echo Compression failed! File %file% 
+    )
+    shift
+    popd
+    goto Start
+
+
+For Linux users, you can use the following bash script
+
+    TODO
+
+# Serving pre-compressed files
+You have to compress all files previously. If compressed files does not exists, the webserver will send non-compressed files, unless if set it up to compress on the fly (not recommended).
+Add this to your .htaccess or Apache config files:
+
+    ### START GOLDSRC COMPRESSION SETUP ###
+    # Add this to your .htaccess or your .conf webserver files
+    # If pre-compressed files does not exist,
+    # apache will fallback to standard file extensions!
+    
+    <IfModule mod_rewrite.c>
+    # Enable rewrite engine
+    RewriteEngine on
+    
+    # Make sure the browser supports gzip encoding before we send it
+    # without it, Content-Type will be "application/x-gzip"
+    # We use original gz extension, feel free to change if you want
+    # just don't forger to change in FilesMatch and ForceType directives
+	# as well renaming all files.
+    RewriteCond %{HTTP:Accept-Encoding} \b(x-)?gzip\b
+    RewriteCond %{REQUEST_FILENAME}.gz -s
+    RewriteRule ^(.+) $1.gz [L]
+    </IfModule>
+    
+    # Do stuff if requested file extension is .gz
+    # Change it if you modified in RewriteCond
+    <FilesMatch .gz$>
+    	# Set gz mimetype. This is needed to avoid problems
+		# with certain files such as txt files
+    	ForceType application/octet-stream
+    
+    	<IfModule mod_headers.c>
+    	# REQUIRED! Send gzip response.
+    	# In other words: tell to the client that file is gzipped
+    	Header set Content-Encoding gzip
+    	</IfModule>
+    </FilesMatch>
+    ### END GOLDSRC COMPRESSION SETUP ###
+
+# Serving files with on-the-fly compression
+
+# Conclusion
+
+_- Work in Progress_
