@@ -41,7 +41,7 @@ General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
 # Pre-compressing files to save CPU and disk space
-It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **gz.bat** with notepad or similar, then drag files over your .bat file.
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **compress.bat** with notepad or similar, then drag files over your .bat file.
 
     @echo off
     setlocal disabledelayedexpansion
