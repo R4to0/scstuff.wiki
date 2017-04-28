@@ -41,9 +41,59 @@ General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
 # Pre-compressing files to save CPU and disk space
-It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **compress.bat** with notepad or similar, then drag files over your .bat file.
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **gz.bat** with notepad or similar, then drag files over your .bat file.
 
-    FIXING SCRIPT
+    @echo off
+    setlocal disabledelayedexpansion
+    rem Drag n drop your folders and files over this script
+    
+    rem If you want to use custom extensions, change this
+    set extension=gz
+    rem Make sure this is pointed to a 7zip binary
+    set compressor="C:\Program Files\7-Zip\7z.exe"
+    rem Check if 7zip binary exists
+    if not exist %compressor% (
+    	echo Error: compressor not found. Open this script with notepad and set 7zip path.
+    	pause
+    	exit
+    )
+    :Start
+    rem Use single input dir/file at time
+    pushd %~pd1
+    rem If input is empty, go to end of file (ends script)
+    if [%1==[ goto :EOF
+    rem If input is a directory
+    if exist %1\* (
+    	rem Enumerate files in every folder and compress
+    	for /r %1 %%g in (*.*) do (
+    		set file="%%g"
+    		call :compression
+    	)
+    ) else (
+    rem if input is a file
+    set file=%1
+    call :compression
+    )
+    
+    rem Compression process
+    :compression
+    if exist %file% (
+    	%compressor% u -tgzip -mx=9 %file%.%extension% %file% -x!*%extension%
+    	if exist %file%.%extension% (
+    		rem WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
+    		rem If you don't want this, add 'rem' before these commands
+    		echo WARNING! DELETING ORIGIN FILE %file%
+    		rem remove read only flag
+    		attrib -R %file%
+    		rem Delete file!!!
+    		del %file%
+    		) else ( 
+    		echo Compression failed! File %file% 
+    	)
+    )
+    shift
+    PopD
+    Goto Start
 
 
 For Linux users, you can use the following bash script
