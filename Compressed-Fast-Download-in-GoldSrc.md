@@ -43,55 +43,7 @@ General:
 # Pre-compressing files to save CPU and disk space
 It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **compress.bat** with notepad or similar, then drag files over your .bat file.
 
-    @echo off
-    setlocal disabledelayedexpansion
-    :: Drag n drop your folders and files over this script
-    
-    :: If you want to use custom extensions, change this
-    set extension=gz
-    :: Make sure this is pointed to a 7zip binary
-    set compressor="C:\Program Files\7-Zip\7z.exe"
-    :: Check if 7zip binary exists
-    if not exist %compressor% (
-    	echo Error: compressor not found. Open this script with notepad and set 7zip path.
-    	pause
-    	exit
-    )
-    :Start
-    :: Use single input dir/file at time
-    pushd %~pd1
-    :: If input is empty, go to end of file (ends script)
-    if [%1==[ goto :EOF
-    :: If input is a directory
-    if exist %1\* (
-    	:: Enumerate files in every folder and compress
-    	for /r %1 %%g in (*.*) do (
-    		set file="%%g"
-    		goto compression
-    	)
-    ) else (
-    :: if input is a file
-    set file=%1
-    goto compression
-    )
-    
-    :: Compression process
-    :compression
-    %compressor% u -tgzip -mx=9 %file%.%extension% %file% -x!*%extension%
-    if exist %file%.%extension% (
-    	:: WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
-    	:: If you don't want this, add 'rem' before these commands
-    	echo WARNING! DELETING ORIGIN FILE %file%
-    	:: remove read only flag
-    	attrib -R %file%
-    	:: Delete file!!!
-    	del %file%
-    	) else ( 
-    	echo Compression failed! File %file% 
-    )
-    shift
-    popd
-    goto Start
+    FIXING SCRIPT
 
 
 For Linux users, you can use the following bash script
