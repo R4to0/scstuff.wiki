@@ -41,7 +41,7 @@ General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
 # Pre-compressing files to save CPU and disk space
-It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **gz.bat** with notepad or similar, then drag files over your .bat file.
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **compress.bat** with notepad or similar, then drag files over your .bat file.
 
     @echo off
     setlocal disabledelayedexpansion
@@ -101,8 +101,8 @@ For Linux users, you can use the following bash script
     TODO
 
 # Serving pre-compressed files
-You have to compress all files previously. If compressed files does not exists, the webserver will send non-compressed files, unless if set it up to compress on the fly (not recommended).
-Add this to your .htaccess or Apache config files:
+If compressed files doesn't exist, the webserver will send the non-compressed file instead, unless if set it up to compress on the fly (not recommended).
+Add the following to your .htaccess or Apache config files:
 
     ### START GOLDSRC COMPRESSION SETUP ###
     # Add this to your .htaccess or your .conf webserver files
