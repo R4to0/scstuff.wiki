@@ -45,23 +45,34 @@ It's highly recommended to compress all the files in your fastdl. For this I mad
 
     @echo off
     setlocal disabledelayedexpansion
+    rem R4to0's drag and drop compression script v2.1
     rem Drag n drop your folders and files over this script
+    rem Requires 7-zip installed
     
     rem If you want to use custom extensions, change this
     set extension=gz
+    
     rem Make sure this is pointed to a 7zip binary
     set compressor="C:\Program Files\7-Zip\7z.exe"
+    
+    rem WARNING WARNING WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
+    rem "true" to delete, "false" to keep
+    set deleteorigin=false
+    
     rem Check if 7zip binary exists
     if not exist %compressor% (
     	echo Error: compressor not found. Open this script with notepad and set 7zip path.
     	pause
     	exit
     )
-    :Start
+    :start
+    
     rem Use single input dir/file at time
     pushd %~pd1
+    
     rem If input is empty, go to end of file (ends script)
     if [%1==[ goto :EOF
+    
     rem If input is a directory
     if exist %1\* (
     	rem Enumerate files in every folder and compress
@@ -80,20 +91,21 @@ It's highly recommended to compress all the files in your fastdl. For this I mad
     if exist %file% (
     	%compressor% u -tgzip -mx=9 %file%.%extension% %file% -x!*%extension%
     	if exist %file%.%extension% (
-    		rem WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
-    		rem If you don't want this, add 'rem' before these commands
-    		echo WARNING! DELETING ORIGIN FILE %file%
-    		rem remove read only flag
-    		attrib -R %file%
-    		rem Delete file!!!
-    		del %file%
+    		if %deleteorigin% == true (
+    			echo WARNING! DELETING ORIGIN FILE %file%
+    			rem remove read only flag
+    			attrib -R %file%
+    			rem Delete file!!!
+    			del %file%
+    			)
     		) else ( 
     		echo Compression failed! File %file% 
     	)
     )
     shift
-    PopD
-    Goto Start
+    popd
+    goto start
+
 
 Select your files and drag them over your **compress.bat** file.
 ![GoldSrc Download System flow chart](http://puu.sh/vzCvY/782b8c147c.png)
