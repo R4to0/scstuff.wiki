@@ -41,7 +41,7 @@ General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
 
 # Pre-compressing files to save CPU and disk space
-It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Just save this content as **compress.bat** with notepad or similar, then drag files over your .bat file.
+It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Save this content as **compress.bat** with notepad or similar text editor.
 
     @echo off
     setlocal disabledelayedexpansion
@@ -95,6 +95,9 @@ It's highly recommended to compress all the files in your fastdl. For this I mad
     PopD
     Goto Start
 
+Select your files and drag them over your **compress.bat** file.
+![GoldSrc Download System flow chart](http://puu.sh/vzCvY/782b8c147c.png)
+<p align="center">(Picture 2: Drag and drop example)</p>
 
 For Linux users, you can use the following bash script
 
