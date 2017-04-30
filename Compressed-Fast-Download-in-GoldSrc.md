@@ -1,7 +1,7 @@
 # Introduction
-Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine servers is common these days, just upload files to a webhost and set url path in server.cfg _sv_downloadurl_.
+Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine servers is common these days, uploading files to a webhost and setting url path in server.cfg _sv_downloadurl_ makes players download files faster than fetching from gameserver itself!
 
-For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file. For GoldSrc, being a 1998 game engine, unfortunately don't have such feature, but there is a way to do it!
+For Source Engine based servers, we have bzip2 compression support which decrease up to 50% the size of a file and speed up even more the download process! For GoldSrc, being a 1998 game engine, unfortunately don't have such feature, but there is a way to do it!
 
 In 2013, Valve has started to port GoldSrc Engine to Linux, updating various elements including the http engine used by GoldSrc and they were accepting feature requests as well.
 
@@ -18,7 +18,6 @@ We are going to use the [same technique used to compress website pages](https://
 This flowchart explains how GoldSrc download system currently works:
 
 ![GoldSrc Download System flow chart](https://puu.sh/sDwhf/2e9542972e.png)
-<p align="center">(Picture 1: GoldSrc download system)</p>
 
 
 # Requirements
@@ -26,13 +25,15 @@ This setup is different for each webserver software, so we will focus on three [
 
 Apache Web Server:
 * Custom config support via .htaccess or direct editing webserver config files
-* Rewrite module support (mod_rewrite)
-* GZIP module support (mod_deflate)
-* Headers module support (mod_headers)
+* Rewrite module support ([mod_rewrite](http://httpd.apache.org/docs/current/mod/mod_rewrite.html))
+* GZIP module support ([mod_deflate](http://httpd.apache.org/docs/current/mod/mod_deflate.html))
+* Headers module support ([mod_headers](http://httpd.apache.org/docs/current/mod/mod_headers.html))
 
 NGINX (non reverse proxy mode):
 * Direct editing webserver config files
-* GZIP module support (ngx_http_gzip_static_module)
+* GZIP static module support ([ngx_http_gzip_static_module](http://nginx.org/en/docs/http/ngx_http_gzip_static_module.html))
+* Gunzip module support ([ngx_http_gunzip_module](http://nginx.org/en/docs/http/ngx_http_gunzip_module.html))
+* GZIP dynamic module support ([ngx_http_gzip_module](http://nginx.org/en/docs/http/ngx_http_gzip_module.html))
 
 IIS (Windows only):
 _TODO_
@@ -97,8 +98,8 @@ It's highly recommended to compress all the files in your fastdl. For this I mad
     			attrib -R %file%
     			rem Delete file!!!
     			del %file%
-    			)
-    		) else ( 
+    		)
+    	) else ( 
     		echo Compression failed! File %file% 
     	)
     )
@@ -108,8 +109,8 @@ It's highly recommended to compress all the files in your fastdl. For this I mad
 
 
 Select your files and drag them over your **compress.bat** file.
+
 ![GoldSrc Download System flow chart](http://puu.sh/vzCvY/782b8c147c.png)
-<p align="center">(Picture 2: Drag and drop example)</p>
 
 For Linux users, you can use the following bash script
 
