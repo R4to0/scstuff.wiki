@@ -37,7 +37,7 @@ NGINX (non reverse proxy mode):
 
 Microsoft IIS (Windows Server and/or Azure Web Services):
 * Dynamic and/or Static compression features ([httpCompression](https://www.iis.net/configreference/system.webserver/httpcompression))
-* URL Rewrite extension ([URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite)
+* URL Rewrite extension ([URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite))
 
 General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
