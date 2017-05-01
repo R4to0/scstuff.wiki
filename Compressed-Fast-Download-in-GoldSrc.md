@@ -35,8 +35,9 @@ NGINX (non reverse proxy mode):
 * Gunzip module support ([ngx_http_gunzip_module](http://nginx.org/en/docs/http/ngx_http_gunzip_module.html))
 * GZIP dynamic module support ([ngx_http_gzip_module](http://nginx.org/en/docs/http/ngx_http_gzip_module.html))
 
-IIS (Windows only):
-_TODO_
+Microsoft IIS (Windows Server and/or Azure Web Services):
+* Dynamic and/or Static compression features ([httpCompression](https://www.iis.net/configreference/system.webserver/httpcompression))
+* URL Rewrite extension ([URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite)
 
 General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
@@ -118,7 +119,10 @@ For Linux users, you can use the following bash script
 
 # Serving pre-compressed files
 If compressed files doesn't exist, the webserver will send the non-compressed file instead, unless if set it up to compress on the fly (not recommended).
-Add the following to your .htaccess or Apache config files:
+
+
+## Apache
+Add the following to your .htaccess or config files:
 
     ### START GOLDSRC COMPRESSION SETUP ###
     # Add this to your .htaccess or your .conf webserver files
@@ -153,6 +157,14 @@ Add the following to your .htaccess or Apache config files:
     	</IfModule>
     </FilesMatch>
     ### END GOLDSRC COMPRESSION SETUP ###
+
+## NGINX
+If you use NGINX as your webserver software add the following to your server {} block:
+
+    location /path/to/your/svencoop/ {
+    	gzip_static on; # Enable static GZIP support
+    }
+
 
 # Serving files with on-the-fly compression
 
