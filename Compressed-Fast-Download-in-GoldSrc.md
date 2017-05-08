@@ -165,6 +165,47 @@ If you use NGINX as your webserver software add the following to your server {} 
     	gzip_static on; # Enable static GZIP support
     }
 
+## IIS (Experimental config)
+If you use Microsoft's Internet Information Services Webserver, add the following to your web.config
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <configuration>
+    	<system.webServer>
+    		<rewrite>
+    			<rules>
+    				<!-- Main rule to 'redirect' ALL requests to gzip version -->
+    				<rule name="Set GZIP rule" enabled="true" stopProcessing="true">
+    					<match url="\.*" ignoreCase="true" />
+    					<conditions logicalGrouping="MatchAll">
+    						<add input="{HTTP_ACCEPT_ENCODING}" pattern="gzip" ignoreCase="true" /> <!-- If client accepts gzip encoding -->
+    						<add input="{REQUEST_FILENAME}.gz" matchType="IsFile" negate="false"/> <!-- If .gz file exists -->
+    					</conditions>
+    					<action type="Rewrite" url="{URL}.gz" /> <!-- Redirect to .gz file -->
+    				</rule>
+    			</rules>
+    			<outboundRules>
+    			<!-- IMPORTANT! Set the switches for the response encoding -->
+    				<rule name="Rewrite GZIP header" preCondition="IsGZ" stopProcessing="false">
+    					<match serverVariable="RESPONSE_Content_Encoding" pattern=".*" />
+    					<action type="Rewrite" value="gzip" />
+    				</rule>
+    				<!-- Set the matches for the response encoding switches -->
+    				<preConditions>
+    					<preCondition name="IsGZ">
+    						<add input="{PATH_INFO}" pattern="\.gz$" /> <!-- If request match a .gz file, send gzip response header -->
+    					</preCondition>
+    				</preConditions>
+    			</outboundRules>
+    		</rewrite>
+    		<staticContent>
+    			<!-- Set .gz mime type -->
+    			<remove fileExtension=".gz" />
+    			<mimeMap fileExtension=".gz" mimeType="application/octet-stream" />
+    		</staticContent>
+    		<!-- Enable static compression, disable dynamic compressison //-->
+    		<urlCompression doStaticCompression="true" doDynamicCompression="false" />
+    	</system.webServer>
+    </configuration>
 
 # Serving files with on-the-fly compression
 
