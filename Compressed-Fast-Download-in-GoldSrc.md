@@ -1,5 +1,5 @@
 # Disclaimer
-I am not liable for any damages incurred while attempting to follow the suggestions made in this tutorial. USE AT YOUR OWN RISK!
+I am not responsible for any damages that may occur while attempting to follow the suggestions made in this tutorial. USE IT AT YOUR OWN RISK!
 
 # Introduction
 Setting up a _fastdl_ for custom content in GoldSrc Engine or Source Engine servers is common these days, uploading files to a webhost and setting url path in server.cfg _sv_downloadurl_ makes players download files faster than fetching from gameserver itself!
