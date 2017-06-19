@@ -164,7 +164,7 @@ Add the following to your .htaccess or config files:
 ## NGINX
 If you use NGINX as your webserver software add the following to your server {} block:
 
-    location /path/to/your/svencoop/ {
+    location /path/to/your/fastdl/ {
     	gzip_static on; # Enable static GZIP support
     }
 
