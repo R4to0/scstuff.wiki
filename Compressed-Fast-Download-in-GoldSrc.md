@@ -35,7 +35,6 @@ Apache Web Server:
 NGINX (non reverse proxy mode):
 * Direct editing webserver config files
 * GZIP static module support ([ngx_http_gzip_static_module](http://nginx.org/en/docs/http/ngx_http_gzip_static_module.html))
-* Gunzip module support ([ngx_http_gunzip_module](http://nginx.org/en/docs/http/ngx_http_gunzip_module.html))
 * GZIP dynamic module support ([ngx_http_gzip_module](http://nginx.org/en/docs/http/ngx_http_gzip_module.html))
 
 Microsoft IIS (Windows Server and/or Azure Web Services):
@@ -44,6 +43,19 @@ Microsoft IIS (Windows Server and/or Azure Web Services):
 
 General:
 * 7-zip or any file compressor (for pre-compressing files with gzip if you don't want to use on the fly compression)
+
+
+# Testing environment
+All of the testing was done in the following systems:
+
+
+### Apache
+Windows Server 2016 64-bit
+### NGINX
+Ubuntu 14.04 LTS 32-bit
+### IIS
+Windows Server 2012 R2 64-bit
+Windows Server 2016 64-bit
 
 # Pre-compressing files to save CPU and disk space
 It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Save this content as **compress.bat** with notepad or similar text editor.
@@ -114,7 +126,7 @@ It's highly recommended to compress all the files in your fastdl. For this I mad
 
 Select your files and drag them over your **compress.bat** file.
 
-![GoldSrc Download System flow chart](http://puu.sh/vzCvY/782b8c147c.png)
+![Drag n drop batch image](http://puu.sh/vzCvY/782b8c147c.png)
 
 For Linux users, you can use the following bash script
 
@@ -125,7 +137,7 @@ If compressed files doesn't exist, the webserver will send the non-compressed fi
 
 
 ## Apache
-Add the following to your .htaccess or config files:
+Add the following to your .htaccess file, inside of your fastdl folder:
 
     ### START GOLDSRC COMPRESSION SETUP ###
     # Add this to your .htaccess or your .conf webserver files
@@ -162,14 +174,14 @@ Add the following to your .htaccess or config files:
     ### END GOLDSRC COMPRESSION SETUP ###
 
 ## NGINX
-If you use NGINX as your webserver software add the following to your server {} block:
+If you use NGINX as your webserver software add the following to your server {} block for your fastdl **location** directive:
 
     location /path/to/your/fastdl/ {
     	gzip_static on; # Enable static GZIP support
     }
 
-## IIS (Experimental config)
-If you use Microsoft's Internet Information Services Webserver, add the following to your web.config
+## IIS (Tested on Microsoft Azure Platform and IIS 8.5 at Windows Server 2012 R2)
+If you use Microsoft's Internet Information Services Webserver, add the following to your web.config inside of your fastdl folder
 
     <?xml version="1.0" encoding="UTF-8"?>
     <configuration>
@@ -211,6 +223,62 @@ If you use Microsoft's Internet Information Services Webserver, add the followin
     </configuration>
 
 # Serving files with on-the-fly compression
+As an alternative, you can configure your webserver to dynamically compress files on every request. I really recommend you to use the above solution with pre-compressed files, as the on-the-fly compression is less efficient and costs a lot of CPU since it does on every request for every user (except on IIS, explained below) unless if you host both gameserver and FastDL on same place with symlinked dirs (like I do with IIS). I left this part just for educational propurses only.
+
+Remember: Google is your friend (or not).
+
+**Warning: Doing that on a restricted environment (such as free webhosts or shared plans) will lead you to get banned from your provider since it will cost more CPU time. You have been warned!!!**
+
+
+## Apache (not tested)
+Add the following to your .htaccess file, inside of your fastdl folder:
+
+    <IfModule mod_deflate.c>
+    	AddOutputFilterByType DEFLATE */*
+    	SetOutputFilter DEFLATE
+    </IfModule>
+
+(Looks a pretty simple config now, right? But you trade off your precious CPU time...)
+
+## NGINX
+For NGINX is a similiar way like the pre-compressed one, except that we use a different directive for setting it up.
+
+    location /path/to/your/fastdl/ {
+    	gzip on; # Enable dynamic GZIP support
+    }
+
+## IIS
+I never had any single major issues with other webservers like I had (and raged a lot) with IIS, got really mad with the bad experiences with Microsoft's webserver leading to a full reinstallation of the entire IIS system.
+When it works, it works. If won't work, then you're doomed! The only good thing is that the IIS Static Module does caching for static files that are dynamically compressed on requests, so the compression process is only done once until the origin file is modified. You can do in two ways: using IIS manager or with weg.config file.
+
+### IIS Manager GUI
+Go to your IIS manager and make sure the **Enable static content compression**. Optionally you can tweak or disable the other options here.
+![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-247D_595C9417.jpg)
+
+Now, go to **Configuration Editor**, then in **Section** dropdown box select **system.webServer/httpCompression**
+![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-B0CB_595C9933.jpg)
+
+Then, click on the three dots button in *statictype*
+![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-097C_595C9BA2.jpg)
+
+In this window, you have to add the mime type associated with your files. Since there is a lot of them in GoldSrc, you can just set the **\*/\*** to **true** if you want. This option will enable compression globally for the whole IIS webserver.
+![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-7D94_595C9CD1.jpg)
+
+### web.config
+If you want to go the classic way, or if you use Azure Services, then save the following to your web.confing inside of your FastDL folder.
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <configuration>
+    	<system.webServer>
+        <httpCompression directory="%SystemDrive%\inetpub\temp\IIS Temporary Compressed Files" doDiskSpaceLimiting="false" minFileSizeForComp="0" staticCompressionIgnoreHitFrequency="true">
+          <scheme name="gzip" dll="%Windir%\system32\inetsrv\gzip.dll" />
+          <staticTypes>
+            <add mimeType="*/*" enabled="true" />
+          </staticTypes>
+        </httpCompression>
+    	<urlCompression doStaticCompression="true" />
+    	</system.webServer>
+    </configuration>
 
 # Conclusion
 
