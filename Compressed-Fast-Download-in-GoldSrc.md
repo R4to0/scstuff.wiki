@@ -253,15 +253,19 @@ When it works, it works. If won't work, then you're doomed! The only good thing 
 
 ### IIS Manager GUI
 Go to your IIS manager and make sure the **Enable static content compression**. Optionally you can tweak or disable the other options here.
+
 ![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-247D_595C9417.jpg)
 
 Now, go to **Configuration Editor**, then in **Section** dropdown box select **system.webServer/httpCompression**
+
 ![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-B0CB_595C9933.jpg)
 
 Then, click on the three dots button in *statictype*
+
 ![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-097C_595C9BA2.jpg)
 
 In this window, you have to add the mime type associated with your files. Since there is a lot of them in GoldSrc, you can just set the **\*/\*** to **true** if you want. This option will enable compression globally for the whole IIS webserver.
+
 ![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-7D94_595C9CD1.jpg)
 
 ### web.config
