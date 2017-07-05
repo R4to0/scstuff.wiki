@@ -249,7 +249,7 @@ For NGINX is a similiar way like the pre-compressed one, except that we use a di
 
 ## IIS
 I never had any single major issues with other webservers like I had (and raged a lot) with IIS, got really mad with the bad experiences with Microsoft's webserver leading to a full reinstallation of the entire IIS system.
-When it works, it works. If won't work, then you're doomed! The only good thing is that the IIS Static Module does caching for static files that are dynamically compressed on requests, so the compression process is only done once until the origin file is modified. You can do in two ways: using IIS manager or with weg.config file.
+When it works, it works. If won't work, then you're doomed! The only good thing is that the IIS Static Module does caching for static files that are dynamically compressed on requests, so the compression process is only done once until the origin file is modified. You can do in two ways: using IIS manager or with web.config file.
 
 ### IIS Manager GUI
 Go to your IIS manager and make sure the **Enable static content compression**. Optionally you can tweak or disable the other options here.
@@ -265,7 +265,7 @@ In this window, you have to add the mime type associated with your files. Since 
 ![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-7D94_595C9CD1.jpg)
 
 ### web.config
-If you want to go the classic way, or if you use Azure Services, then save the following to your web.confing inside of your FastDL folder.
+If you want to go the classic way, or if you use Azure Services, then save the following to your web.config inside of your FastDL folder.
 
     <?xml version="1.0" encoding="UTF-8"?>
     <configuration>
