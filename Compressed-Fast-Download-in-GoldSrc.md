@@ -253,7 +253,7 @@ I never had any single major issues with other webservers like I had (and raged 
 When it works, it works. If won't work, then you're doomed! The only good thing is that the IIS Static Module does caching for static files that are dynamically compressed on requests, so the compression process is only done once until the origin file is modified. You can do in two ways: using IIS manager or with web.config file.
 
 ### IIS Manager GUI
-Go to your IIS manager and make sure the **Enable static content compression**. Optionally you can tweak or disable the other options here.
+Go to your IIS manager and make sure the **Enable static content compression** is enabled. Optionally you can tweak or disable the other options here.
 
 ![IIS Manager compression options](https://r4to0img.azurewebsites.net/image-247D_595C9417.jpg)
 
