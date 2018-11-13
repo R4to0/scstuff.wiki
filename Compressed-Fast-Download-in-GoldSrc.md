@@ -61,69 +61,70 @@ Windows Server 2016 64-bit
 # Pre-compressing files to save CPU and disk space
 It's highly recommended to compress all the files in your fastdl. For this I made a tiny drag 'n drop batch file. Save this content as **compress.bat** with notepad or similar text editor.
 
-    @echo off
-    setlocal disabledelayedexpansion
-    rem R4to0's drag and drop compression script v2.1
-    rem Drag n drop your folders and files over this script
-    rem Requires 7-zip installed
-    
-    rem If you want to use custom extensions, change this
-    set extension=gz
-    
-    rem Make sure this is pointed to a 7zip binary
-    set compressor="C:\Program Files\7-Zip\7z.exe"
-    
-    rem WARNING WARNING WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
-    rem "true" to delete, "false" to keep
-    set deleteorigin=false
-    
-    rem Check if 7zip binary exists
-    if not exist %compressor% (
-    	echo Error: compressor not found. Open this script with notepad and set 7zip path.
-    	pause
-    	exit
-    )
-    :start
-    
-    rem Use single input dir/file at time
-    pushd %~pd1
-    
-    rem If input is empty, go to end of file (ends script)
-    if [%1==[ goto :EOF
-    
-    rem If input is a directory
-    if exist %1\* (
-    	rem Enumerate files in every folder and compress
-    	for /r %1 %%g in (*.*) do (
-    		set file="%%g"
-    		call :compression
-    	)
-    ) else (
-    rem if input is a file
-    set file=%1
-    call :compression
-    )
-    
-    rem Compression process
-    :compression
-    if exist %file% (
-    	%compressor% u -tgzip -mx=9 %file%.%extension% %file% -x!*%extension%
-    	if exist %file%.%extension% (
-    		if %deleteorigin% == true (
-    			echo WARNING! DELETING ORIGIN FILE %file%
-    			rem remove read only flag
-    			attrib -R %file%
-    			rem Delete file!!!
-    			del %file%
-    		)
-    	) else ( 
-    		echo Compression failed! File %file% 
-    	)
-    )
-    shift
-    popd
-    goto start
+```bat
+@echo off
+setlocal disabledelayedexpansion
+rem R4to0's drag and drop compression script v2.1
+rem Drag n drop your folders and files over this script
+rem Requires 7-zip installed
 
+rem If you want to use custom extensions, change this
+set extension=gz
+
+rem Make sure this is pointed to a 7zip binary
+set compressor="C:\Program Files\7-Zip\7z.exe"
+
+rem WARNING WARNING WARNING: THIS WILL DELETE UNCOMPRESSED FILES AFTER COMPRESSION.
+rem "true" to delete, "false" to keep
+set deleteorigin=false
+
+rem Check if 7zip binary exists
+if not exist %compressor% (
+	echo Error: compressor not found. Open this script with notepad and set 7zip path.
+	pause
+	exit
+)
+:start
+
+rem Use single input dir/file at time
+pushd %~pd1
+
+rem If input is empty, go to end of file (ends script)
+if [%1==[ goto :EOF
+
+rem If input is a directory
+if exist %1\* (
+	rem Enumerate files in every folder and compress
+	for /r %1 %%g in (*.*) do (
+		set file="%%g"
+		call :compression
+	)
+) else (
+rem if input is a file
+set file=%1
+call :compression
+)
+
+rem Compression process
+:compression
+if exist %file% (
+	%compressor% u -tgzip -mx=9 %file%.%extension% %file% -x!*%extension%
+	if exist %file%.%extension% (
+		if %deleteorigin% == true (
+			echo WARNING! DELETING ORIGIN FILE %file%
+			rem remove read only flag
+			attrib -R %file%
+			rem Delete file!!!
+			del %file%
+		)
+	) else ( 
+		echo Compression failed! File %file% 
+	)
+)
+shift
+popd
+goto start
+```
 
 Select your files and drag them over your **compress.bat** file.
 
@@ -131,7 +132,91 @@ Select your files and drag them over your **compress.bat** file.
 
 For Linux users, you can use the following bash script
 
-    TODO
+```sh
+#!/usr/bin/env bash
+
+# R4to0's mass gzipper script
+# GZip files recursively for a specified folder
+
+init() {
+	# Parse arguments
+	while [ $# -gt 0 ]; do
+		case "$1" in
+		"-dir")
+			if [ -z "$2" ]; then
+				echo "Please specify a directory."
+				exit 1
+			fi
+			WORKDIR="$2"
+			shift ;;
+		"-sdel")
+			export SDELETE="-sdel"
+			shift ;;
+		"-threads")
+			if ! [[ $2 =~ ^[0-9]+$ ]] || [ $2 == 0 ]; then
+				echo "Error: -threads value is not specified or invalid." >&2; exit 1
+			fi
+			THREADS="$2"
+			shift ;;
+		"-help")
+			syntax
+			exit 0
+			;;
+		esac
+		shift
+	done
+
+	# Default folder if -dir is not specified
+	if [ -z "$WORKDIR" ]; then
+		echo "Warning: -dir not specified, defaulting to \"compress\""
+		WORKDIR="compress"
+	fi
+
+	if [ -z "$THREADS" ]; then
+		THREADS=$(getconf _NPROCESSORS_ONLN)
+	fi
+
+	if [ ! -d "$WORKDIR" ]; then
+		echo "The specified folder ($WORKDIR) does not exist!"
+		exit 1
+	fi
+
+	if [ -z $(command -v 7z) ]; then
+		echo "ERROR: 7-zip not found. Please install p7zip-full package."
+		exit 1
+	fi
+
+	if [ -n "$SDELETE" ]; then
+		echo "WARNING: SOURCE FILE WILL BE DELETED AFTER PROCESSING!"
+	fi
+
+	processfiles $WORKDIR
+}
+
+processfiles() {
+	echo "Working with $THREADS threads." 
+	find $1 -type f ! -name '*.gz' -print0 | xargs -I % -0 -P $THREADS --process-slot-var=index bash -c 'echo "Processing % in thread $index"; 7z a -tgzip -mx=9 -x!*gz "%".gz "%" "$SDELETE" >/dev/null 2>&1' 
+}
+
+syntax() {
+	helpmsg=(
+		"Syntax:"
+		"$0 [-dir <dir>] [-threads <number>]"
+		""
+		"Params:"
+		"-dir <dir>	Specifies the directory to be compressed. [Default: compress]"
+		"-sdel		Deletes source files after processing (v9.30 and up). [Default: disabled]"
+		"-threads	How many instances to run. [Default: $(getconf _NPROCESSORS_ONLN)]"
+	)
+	for dsphelp in "${helpmsg[@]}"
+	do
+    	echo "$dsphelp"
+	done
+}
+
+init "$@"
+
+```
 
 # Serving pre-compressed files
 If compressed files doesn't exist, the webserver will send the non-compressed file instead, unless if set it up to compress on the fly (not recommended).
