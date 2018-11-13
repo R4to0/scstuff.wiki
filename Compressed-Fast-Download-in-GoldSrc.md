@@ -128,9 +128,8 @@ goto start
 
 Select your files and drag them over your **compress.bat** file.
 
-![Drag n drop batch image](http://puu.sh/vzCvY/782b8c147c.png)
 
-For Linux users, you can use the following bash script
+For Linux users, you can use the following bash script. You need to specify a folder in the -dir parameter where fastdl files are or create one called 'compress' within this script and copy files to that folder. Requires p7zip-full package!
 
 ```sh
 #!/usr/bin/env bash
@@ -195,13 +194,13 @@ init() {
 
 processfiles() {
 	echo "Working with $THREADS threads." 
-	find $1 -type f ! -name '*.gz' -print0 | xargs -I % -0 -P $THREADS --process-slot-var=index bash -c 'echo "Processing % in thread $index"; 7z a -tgzip -mx=9 -x!*gz "%".gz "%" "$SDELETE" >/dev/null 2>&1' 
+	find $1 -type f ! -name '*.gz' -print0 | xargs -I % -0 -P $THREADS --process-slot-var=index bash -c 'echo "Processing % in thread $index"; 7z a -tgzip -mfb=256 -mx=9 "%".gz "%" "$SDELETE" >/dev/null 2>&1' 
 }
 
 syntax() {
 	helpmsg=(
 		"Syntax:"
-		"$0 [-dir <dir>] [-threads <number>]"
+		"$0 [-dir <dir>] [-threads <number>] [-sdel]"
 		""
 		"Params:"
 		"-dir <dir>	Specifies the directory to be compressed. [Default: compress]"
@@ -216,6 +215,16 @@ syntax() {
 
 init "$@"
 
+```
+Usage:
+```
+Syntax:
+./script.sh [-dir <dir>] [-threads <number>] [-sdel]
+
+Params:
+-dir <dir>	Specifies the directory to be compressed. [Default: compress]
+-sdel		Deletes source files after processing (v9.30 and up). [Default: disabled]
+-threads	How many instances to run. [Default: 2]
 ```
 
 # Serving pre-compressed files
