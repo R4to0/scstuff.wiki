@@ -94,12 +94,12 @@ sound/agrunt/ag_pain2.wav
 sound/agrunt/ag_pain3.wav
 sound/agrunt/ag_pain4.wav
 sound/agrunt/ag_pain5.wav
-sound/sprites/muz4.spr
 sound/zombie/claw_miss1.wav
 sound/zombie/claw_miss2.wav
 sound/zombie/claw_strike1.wav
 sound/zombie/claw_strike2.wav
 sound/zombie/claw_strike3.wav
+sprites/muz4.spr
 ```
 
 
