@@ -6,7 +6,7 @@ Remember to drop **sound/** in sound replacement files, and **sprites are 2D mod
 
 Some of the resources are only used at certain events, such as classic mode or friendly class.
 
-Disclaimer: This was obtained through reverse engineering server.so lib from version 5.20. They're extracted from its Precache() function.
+Disclaimer: This was obtained through reverse engineering server.so lib from version 5.20 extracted from its ClassName::Precache() function.
 
 ## Monsters
 
@@ -469,6 +469,102 @@ sound/bullchicken/bc_spithit2.wav
 sound/zombie/claw_miss2.wav
 sprites/bigspit.spr
 sprites/tinyspit.spr
+```
+
+
+### monster_chumtoad (CChumtoad)
+```
+models/chumtoad.mdl
+sound/ambience/disgusting.wav
+sound/doors/aliendoor1.wav
+```
+
+
+### monster_cleansuit_scientist (CScientistCleansuit)
+```
+models/cleansuit_scientist.mdl
+sound/scientist/sci_pain1.wav
+sound/scientist/sci_pain2.wav
+sound/scientist/sci_pain3.wav
+sound/scientist/sci_pain4.wav
+sound/scientist/sci_pain5.wav
+sound/scientist/scream01.wav
+sound/scientist/scream02.wav
+sound/scientist/scream05.wav
+sound/scientist/scream07.wav
+sound/scientist/scream14.wav
+sound/scientist/scream21.wav
+sound/scientist/scream22.wav
+```
+
+
+### monster_cockroach (CRoach)
+```
+models/hlclassic/roach.mdl
+models/roach.mdl
+sound/roach/rch_die.wav
+sound/roach/rch_smash.wav
+sound/roach/rch_walk.wav
+```
+
+
+### monster_flyer (CFlockingFlyer)
+```
+models/boid.mdl
+sound/boid/boid_alert1.wav
+sound/boid/boid_alert2.wav
+sound/boid/boid_idle1.wav
+sound/boid/boid_idle2.wav
+```
+
+
+### monster_flyer_flock (CFlockingFlyerFlock)
+```
+models/boid.mdl
+sound/boid/boid_alert1.wav
+sound/boid/boid_alert2.wav
+sound/boid/boid_idle1.wav
+sound/boid/boid_idle2.wav
+```
+
+
+### monster_gargantua (CGargantua)
+```
+models/garg.mdl
+models/hlclassic/garg.mdl
+models/metalplategibs.mdl
+sound/barnacle/bcl_chew1.wav
+sound/bullchicken/bc_bite3.wav
+sound/garg/gar_alert1.wav
+sound/garg/gar_alert2.wav
+sound/garg/gar_alert3.wav
+sound/garg/gar_attack1.wav
+sound/garg/gar_attack2.wav
+sound/garg/gar_attack3.wav
+sound/garg/gar_breathe1.wav
+sound/garg/gar_breathe2.wav
+sound/garg/gar_breathe3.wav
+sound/garg/gar_flameoff1.wav
+sound/garg/gar_idle1.wav
+sound/garg/gar_idle2.wav
+sound/garg/gar_idle3.wav
+sound/garg/gar_idle4.wav
+sound/garg/gar_idle5.wav
+sound/garg/gar_pain1.wav
+sound/garg/gar_pain2.wav
+sound/garg/gar_pain3.wav
+sound/garg/gar_step1.wav
+sound/garg/gar_step2.wav
+sound/garg/gar_stomp1.wav
+sound/tentacle/te_roar1.wav
+sound/weapons/mine_charge.wav
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sprites/gargeye1.spr
+sprites/xbeam3.spr
 ```
 
 
