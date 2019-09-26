@@ -310,15 +310,20 @@ sound/barney/hey.wav
 It also uses the following sentence groups:
 ```
 BA_ANSWER
+BA_ATTACK
 !BA_CUREA
 !BA_CUREB
 !BA_CUREC
 BA_HELLO
 BA_IDLE
+BA_KILL
+BA_MAD
 BA_MORTAL
 BA_OK
+BA_POK
 BA_PQUEST
 BA_QUESTION
+BA_SHOT
 BA_SMELL
 BA_STARE
 BA_STOP
@@ -422,16 +427,21 @@ sound/weapons/uzi/fire_both1.wav
 It also uses the following sentence groups:
 ```
 BG_ANSWER
+BG_ATTACK
 !BG_CUREA
 !BG_CUREB
 !BG_CUREC
 BG_HELLO
 BG_IDLE
+BG_KILL
+BG_MAD
 BG_MORTAL
+BG_POK
 BG_OK
 BG_PQUEST
 BG_QUESTION
 BG_SCARED
+BG_SHOT
 BG_SMELL
 BG_STARE
 BG_STOP
@@ -568,6 +578,356 @@ sprites/xbeam3.spr
 ```
 
 
+### monster_generic (CGenericMonster)
+Unless specified, it uses `models/loader.mdl` by default.
+
+
+### monster_gman (CGMan)
+```
+models/gman.mdl
+models/hlclassic/gman.mdl
+```
+
+### monster_gonome
+```
+models/gonome.mdl
+sound/bullchicken/bc_acid1.wav
+sound/bullchicken/bc_spithit1.wav
+sound/bullchicken/bc_spithit2.wav
+sound/gonome/gonome_death2.wav
+sound/gonome/gonome_death3.wav
+sound/gonome/gonome_death4.wav
+sound/gonome/gonome_eat.wav
+sound/gonome/gonome_idle1.wav
+sound/gonome/gonome_idle2.wav
+sound/gonome/gonome_idle3.wav
+sound/gonome/gonome_jumpattack.wav
+sound/gonome/gonome_melee1.wav
+sound/gonome/gonome_melee2.wav
+sound/gonome/gonome_pain1.wav
+sound/gonome/gonome_pain2.wav
+sound/gonome/gonome_pain3.wav
+sound/gonome/gonome_pain4.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sound/zombie/zo_alert10.wav
+sound/zombie/zo_alert20.wav
+sound/zombie/zo_alert30.wav
+sprites/blood_chnk.spr
+```
+
+
+### monster_grunt_ally_dead (CDeadOp4HGrunt)
+```
+models/hgrunt_opforf.mdl
+```
+
+
+### monster_grunt_ally_medic_dead (CDeadOp4HGruntMedic)
+```
+models/hgrunt_medic.mdl
+```
+
+
+### monster_grunt_ally_repel (CHGruntOp4Repel)
+**monster_human_grunt_ally** entity, plus:
+```
+models/hgrunt_opforf.mdl
+models/hgrunt_opfor.mdl
+sprites/rope.spr
+
+```
+
+
+### monster_grunt_ally_torch_dead (CDeadOp4HGruntTorch)
+```
+models/hgrunt_torch.mdl
+```
+
+
+### monster_grunt_repel (CHGruntRepel)
+**monster_human_grunt** entity, plus:
+```
+models/hgruntf.mdl
+models/hgrunt.mdl
+sprites/rope.spr
+```
+
+
+### monster_handgrenade (CGrenade)
+```
+models/cretegibs.mdl
+models/grenade.mdl
+models/hlclassic/grenade.mdl
+models/hlclassic/w_grenade.mdl
+models/mortarshell.mdl
+models/w_grenade.mdl
+sound/common/null.wav
+sound/misc/bbimpact.wav
+sound/weapons/debris1.wav
+sound/weapons/debris2.wav
+sound/weapons/debris3.wav
+sound/weapons/explode3.wav
+sound/weapons/explode4.wav
+sound/weapons/explode5.wav
+sound/weapons/grenade_hit1.wav
+sound/weapons/grenade_hit2.wav
+sound/weapons/grenade_hit3.wav
+sound/weapons/ofmortar.wav
+sound/weapons/rocket1.wav
+```
+
+
+### monster_headcrab (CHeadCrab)
+```
+models/headcrab.mdl
+models/hlclassic/headcrab.mdl
+sound/headcrab/hc_alert1.wav
+sound/headcrab/hc_attack1.wav
+sound/headcrab/hc_attack2.wav
+sound/headcrab/hc_attack3.wav
+sound/headcrab/hc_die1.wav
+sound/headcrab/hc_die2.wav
+sound/headcrab/hc_headbite.wav
+sound/headcrab/hc_idle1.wav
+sound/headcrab/hc_idle2.wav
+sound/headcrab/hc_idle3.wav
+sound/headcrab/hc_pain1.wav
+sound/headcrab/hc_pain2.wav
+sound/headcrab/hc_pain3.wav
+```
+
+
+### monster_hevsuit_dead (CDeadHEV)
+```
+models/player.mdl
+```
+
+
+### monster_hgrunt_dead (CDeadHGrunt)
+```
+models/hlclassic/hgrunt.mdl
+models/hgrunt.mdl
+```
+
+
+### monster_houndeye (CHoundeye)
+```
+models/hlclassic/houndeye.mdl
+models/houndeye.mdl
+sound/houndeye/he_alert1.wav
+sound/houndeye/he_alert2.wav
+sound/houndeye/he_alert3.wav
+sound/houndeye/he_attack1.wav
+sound/houndeye/he_attack3.wav
+sound/houndeye/he_blast1.wav
+sound/houndeye/he_blast2.wav
+sound/houndeye/he_blast3.wav
+sound/houndeye/he_die1.wav
+sound/houndeye/he_die2.wav
+sound/houndeye/he_die3.wav
+sound/houndeye/he_hunt1.wav
+sound/houndeye/he_hunt2.wav
+sound/houndeye/he_hunt3.wav
+sound/houndeye/he_idle1.wav
+sound/houndeye/he_idle2.wav
+sound/houndeye/he_idle3.wav
+sound/houndeye/he_pain1.wav
+sound/houndeye/he_pain3.wav
+sound/houndeye/he_pain4.wav
+sound/houndeye/he_pain5.wav
+sprites/shockwave.spr
+```
+
+
+### monster_human_assassin (CHAssassin)
+```
+models/hassassin.mdl
+models/hassassinf.mdl
+models/hlclassic/hassassin.mdl
+models/hlclassic/shell.mdl
+models/shell.mdl
+sound/debris/beamstart1.wav
+sound/weapons/pl_gun1.wav
+sound/weapons/pl_gun2.wav
+```
+
+
+### monster_human_grunt (CHGrunt)
+```
+models/hgrunt.mdl
+models/hgruntf.mdl
+models/hlclassic/hgrunt.mdl
+models/hlclassic/shell.mdl
+models/hlclassic/shotgunshell.mdl
+models/shell.mdl
+models/shotgunshell.mdl
+sound/hgrunt/gr_die1.wav
+sound/hgrunt/gr_die2.wav
+sound/hgrunt/gr_die3.wav
+sound/hgrunt/gr_mgun1.wav
+sound/hgrunt/gr_pain1.wav
+sound/hgrunt/gr_pain2.wav
+sound/hgrunt/gr_pain3.wav
+sound/hgrunt/gr_pain4.wav
+sound/hgrunt/gr_pain5.wav
+sound/hgrunt/gr_reload1.wav
+sound/hgrunt/yessir.wav
+sound/hlclassic/hgrunt/gr_mgun1.wav
+sound/hlclassic/hgrunt/gr_mgun2.wav
+sound/hlclassic/weapons/sbarrel1.wav
+sound/weapons/glauncher.wav
+sound/weapons/hks1.wav
+sound/weapons/hks2.wav
+sound/weapons/hks3.wav
+sound/weapons/m16_3round.wav
+sound/weapons/sbarrel1.wav
+sound/weapons/sniper_bolt1.wav
+sound/weapons/sniper_fire.wav
+sound/weapons/sniper_reload_first_seq.wav
+sound/zombie/claw_miss2.wav
+```
+It also uses the following sentence groups:
+```
+HG_ALERT
+HG_ANSWER
+HG_CHARGE
+HG_CHECK
+HG_CLEAR
+HG_COVER
+HG_GREN
+HG_IDLE
+HG_MONST
+HG_QUEST
+HG_TAUNT
+HG_THROW
+```
+
+
+### monster_human_grunt_ally (CHGruntOp4)
+```
+models/hgrunt_opfor.mdl
+models/hgrunt_opforf.mdl
+models/saw_shell.mdl
+models/shell.mdl
+models/shotgunshell.mdl
+sound/fgrunt/death1.wav
+sound/fgrunt/death2.wav
+sound/fgrunt/death3.wav
+sound/fgrunt/gr_pain1.wav
+sound/fgrunt/gr_pain2.wav
+sound/fgrunt/gr_pain3.wav
+sound/fgrunt/gr_pain4.wav
+sound/fgrunt/gr_pain5.wav
+sound/fgrunt/medic.wav
+sound/hgrunt/gr_mgun1.wav
+sound/hgrunt/gr_reload1.wav
+sound/weapons/glauncher.wav
+sound/weapons/hks1.wav
+sound/weapons/hks2.wav
+sound/weapons/hks3.wav
+sound/weapons/m16_3round.wav
+sound/weapons/saw_fire1.wav
+sound/weapons/saw_reload.wav
+sound/weapons/sbarrel1.wav
+sound/zombie/claw_miss2.wav
+```
+It also uses the following sentence groups:
+```
+FG_ALERT
+FG_ANSWER
+FG_ATTACK
+FG_CHECK
+FG_CLEAR
+!FG_CUREA
+!FG_CUREB
+!FG_CUREC
+FG_GREN
+FG_HELLO
+FG_IDLE
+FG_KILL
+FG_MAD
+FG_MONST
+FG_MORTAL
+FG_OK
+FG_POK
+FG_QUEST
+FG_QUESTION
+FG_SHOT
+FG_SMELL
+FG_STARE
+FG_STOP
+FG_TAUNT
+FG_THROW
+FG_WAIT
+FG_WOUND
+```
+
+
+### monster_human_grunt_ally_dead (CDeadOp4HGrunt)
+```
+models/hgrunt_opforf.mdl
+```
+
+
+### monster_human_medic_ally (CHGruntOp4Medic)
+```
+models/hgrunt_medic.mdl
+models/hgrunt_medicf.mdl
+models/shell.mdl
+sound/fgrunt/death1.wav
+sound/fgrunt/death2.wav
+sound/fgrunt/death3.wav
+sound/fgrunt/gr_pain1.wav
+sound/fgrunt/gr_pain2.wav
+sound/fgrunt/gr_pain3.wav
+sound/fgrunt/gr_pain4.wav
+sound/fgrunt/gr_pain5.wav
+sound/hgrunt/gr_reload1.wav
+sound/otis/ot_attack.wav
+sound/zombie/claw_miss2.wav
+```
+It also uses the following sentence groups:
+```
+FG_ALERT
+FG_ANSWER
+FG_ATTACK
+FG_CHECK
+FG_CLEAR
+!FG_CUREA
+!FG_CUREB
+!FG_CUREC
+FG_GREN
+FG_HELLO
+FG_IDLE
+FG_KILL
+FG_MAD
+FG_MONST
+FG_MORTAL
+FG_OK
+FG_POK
+FG_QUEST
+FG_QUESTION
+FG_SHOT
+FG_SMELL
+FG_STARE
+FG_STOP
+FG_TAUNT
+FG_THROW
+FG_WAIT
+FG_WOUND
+```
+
+
+### monster_human_medic_ally_dead (CDeadOp4HGruntMedic)
+```
+models/hgrunt_medic.mdl
+```
+
+
+
 ## Projectiles
 
 
@@ -582,6 +942,15 @@ sprites/xspark4.spr
 sound/debris/zap4.wav
 sound/weapons/electro4.wav
 sprites/xspark1.spr
+```
+
+
+### gonomespit (CGonomeSpit)
+```
+sound/bullchicken/bc_acid1.wav
+sound/bullchicken/bc_spithit1.wav
+sound/bullchicken/bc_spithit2.wav
+sprites/blood_chnk.spr
 ```
 
 
@@ -622,6 +991,15 @@ sprites/muzzleflash3.spr
 sprites/nhth1.spr
 sprites/tele1.spr
 sprites/xspark4.spr
+```
+
+
+### squidspit (CSquidSpit)
+```
+sound/bullchicken/bc_acid1.wav
+sound/bullchicken/bc_spithit1.wav
+sound/bullchicken/bc_spithit2.wav
+sprites/bigspit.spr
 ```
 
 
