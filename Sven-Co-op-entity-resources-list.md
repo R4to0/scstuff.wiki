@@ -6,7 +6,7 @@ Remember to drop **sound/** in sound replacement files, and **sprites are 2D mod
 
 Some of the resources are only used at certain events, such as classic mode or friendly class.
 
-Disclaimer: This was obtained through reverse engineering server.so lib from version 5.20 extracted from its ClassName::Precache() function.
+Disclaimer: This was obtained through reverse engineering server.so lib from version 5.20 extracted from its ClassName::Precache() function and may not be 100% accurate.
 
 ## Monsters
 
@@ -579,7 +579,7 @@ sprites/xbeam3.spr
 
 
 ### monster_generic (CGenericMonster)
-Unless specified, it uses `models/loader.mdl` by default.
+Unless specified, it uses `models/loader.mdl` when called from **monster_op4loader**.
 
 
 ### monster_gman (CGMan)
@@ -927,6 +927,425 @@ models/hgrunt_medic.mdl
 ```
 
 
+### monster_human_torch_ally (CHGruntOp4Torch)
+```
+models/hgrunt_torch.mdl
+models/hgrunt_torchf.mdl
+models/shell.mdl
+sound/fgrunt/death1.wav
+sound/fgrunt/death2.wav
+sound/fgrunt/death3.wav
+sound/fgrunt/gr_pain1.wav
+sound/fgrunt/gr_pain2.wav
+sound/fgrunt/gr_pain3.wav
+sound/fgrunt/gr_pain4.wav
+sound/fgrunt/gr_pain5.wav
+sound/hgrunt/gr_mgun1.wav
+sound/hgrunt/gr_reload1.wav
+sound/otis/ot_attack.wav
+sound/weapons/glauncher.wav
+sound/zombie/claw_miss2.wav
+sprites/lgtning.spr
+```
+It also uses the following sentence groups:
+```
+FG_ALERT
+FG_ANSWER
+FG_ATTACK
+FG_CHECK
+FG_CLEAR
+!FG_CUREA
+!FG_CUREB
+!FG_CUREC
+FG_GREN
+FG_HELLO
+FG_IDLE
+FG_KILL
+FG_MAD
+FG_MONST
+FG_MORTAL
+FG_OK
+FG_POK
+FG_QUEST
+FG_QUESTION
+FG_SHOT
+FG_SMELL
+FG_STARE
+FG_STOP
+FG_TAUNT
+FG_THROW
+FG_WAIT
+FG_WOUND
+```
+
+
+### monster_human_torch_ally_dead (CDeadOp4HGruntTorch)
+```
+models/hgrunt_torch.mdl
+```
+
+
+### monster_hwgrunt (CHWGrunt)
+```
+models/hwgrunt.mdl
+models/hwgruntf.mdl
+models/shell.mdl
+sound/hassault/hw_spin.wav
+sound/hassault/hw_spindown.wav
+sound/hassault/hw_spinup.wav
+sound/hgrunt/gr_die1.wav
+sound/hgrunt/gr_die2.wav
+sound/hgrunt/gr_die3.wav
+sound/hgrunt/gr_pain1.wav
+sound/hgrunt/gr_pain2.wav
+sound/hgrunt/gr_pain3.wav
+sound/hgrunt/gr_pain4.wav
+sound/hgrunt/gr_pain5.wav
+sound/hgrunt/yessir.wav
+sound/minigun/hw_shoot1.wav
+sound/otis/ot_attack.wav
+sound/weapons/357_shot1.wav
+sound/weapons/pl_gun3.wav
+```
+It also uses the following sentence groups:
+```
+HG_ALERT
+HG_ANSWER
+HG_CHECK
+HG_CLEAR
+HG_GREN
+HG_IDLE
+HG_QUEST
+HG_TAUNT
+```
+
+
+### monster_hwgrunt_repel (CHWGruntRepel)
+**monster_hwgrunt** entity, plus:
+```
+models/hwgruntf.mdl
+models/hwgrunt.mdl
+sprites/rope.spr
+```
+
+
+### monster_ichthyosaur (CIchthyosaur)
+```
+models/icky.mdl
+sound/ichy/ichy_alert2.wav
+sound/ichy/ichy_alert3.wav
+sound/ichy/ichy_attack1.wav
+sound/ichy/ichy_attack2.wav
+sound/ichy/ichy_bite1.wav
+sound/ichy/ichy_bite2.wav
+sound/ichy/ichy_die2.wav
+sound/ichy/ichy_die4.wav
+sound/ichy/ichy_idle1.wav
+sound/ichy/ichy_idle2.wav
+sound/ichy/ichy_idle3.wav
+sound/ichy/ichy_idle4.wav
+sound/ichy/ichy_pain2.wav
+sound/ichy/ichy_pain3.wav
+sound/ichy/ichy_pain5.wav
+```
+
+
+### monster_kingpin (CKingpin)
+**kingpin_crawler_beam** and **kingpin_plasma_ball** entities, plus:
+```
+models/kingpin.mdl
+models/stickygibpink.mdl
+sound/controller/con_attack1.wav
+sound/controller/con_attack2.wav
+sound/controller/con_attack3.wav
+sound/debris/beamstart10.wav
+sound/kingpin/kingpin_alert1.wav
+sound/kingpin/kingpin_alert2.wav
+sound/kingpin/kingpin_alert3.wav
+sound/kingpin/kingpin_death1.wav
+sound/kingpin/kingpin_death2.wav
+sound/kingpin/kingpin_idle1.wav
+sound/kingpin/kingpin_idle2.wav
+sound/kingpin/kingpin_idle3.wav
+sound/kingpin/kingpin_pain1.wav
+sound/kingpin/kingpin_pain2.wav
+sound/kingpin/kingpin_pain3.wav
+sound/kingpin/port_suckin1.wav
+sound/kingpin/port_suckout1.wav
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sprites/b-tele1.spr
+sprites/boss_glow.spr
+sprites/flare2.spr
+sprites/kingpin_beam.spr
+sprites/laserbeam.spr
+sprites/lgtning.spr
+sprites/muz4.spr
+sprites/nhth1.spr
+sprites/shockwave.spr
+```
+
+
+### monster_leech (CLeech)
+```
+models/leech.mdl
+sound/leech/leech_alert1.wav
+sound/leech/leech_alert2.wav
+sound/leech/leech_bite1.wav
+sound/leech/leech_bite2.wav
+sound/leech/leech_bite3.wav
+```
+
+
+### monster_male_assassin (CMassn)
+```
+models/massn.mdl
+models/massnf.mdl
+models/shell.mdl
+sound/barney/heyfella.wav
+sound/barney/standguard.wav
+sound/barney/stop2.wav
+sound/barney/teamup2.wav
+sound/hgrunt/gr_die1.wav
+sound/hgrunt/gr_die2.wav
+sound/hgrunt/gr_die3.wav
+sound/hgrunt/gr_mgun1.wav
+sound/hgrunt/gr_reload1.wav
+sound/weapons/glauncher.wav
+sound/weapons/hks1.wav
+sound/weapons/hks2.wav
+sound/weapons/hks3.wav
+sound/weapons/m16_3round.wav
+sound/weapons/sniper_bolt1.wav
+sound/weapons/sniper_fire.wav
+sound/weapons/sniper_reload_first_seq.wav
+sound/zombie/claw_miss2.wav
+```
+
+
+### monster_medic_ally_repel (CHGruntOp4MedicRepel)
+**monster_human_medic_ally** entity, plus:
+```
+models/hgrunt_medicf.mdl
+sprites/rope.spr
+```
+
+
+### monster_miniturret (CMiniTurret)
+```
+models/miniturret.mdl
+sound/debris/metal6.wav
+sound/turret/tu_active2.wav
+sound/turret/tu_alert.wav
+sound/turret/tu_deploy.wav
+sound/turret/tu_die.wav
+sound/turret/tu_die2.wav
+sound/turret/tu_die3.wav
+sound/turret/tu_ping.wav
+sound/turret/tu_search.wav
+sound/turret/tu_spindown.wav
+sound/turret/tu_spinup.wav
+sound/weapons/hks_hl3.wav
+```
+
+
+### monster_mortar (CMortar)
+```
+sprites/lgtning.spr
+```
+
+
+### monster_nihilanth (CNihilanth)
+**monster_alien_controller**, **monster_alien_slave** and **nihilanth_energy_ball** entities, plus:
+```
+models/nihilanth.mdl
+sound/debris/beamstart7.wav
+sound/X/x_attack1.wav
+sound/X/x_attack2.wav
+sound/X/x_attack3.wav
+sound/X/x_ballattack1.wav
+sound/X/x_die1.wav
+sound/X/x_laugh1.wav
+sound/X/x_laugh2.wav
+sound/X/x_pain1.wav
+sound/X/x_pain2.wav
+sound/X/x_recharge1.wav
+sound/X/x_shoot1.wav
+sprites/lgtning.spr
+```
+
+
+### monster_op4loader (CGenericMonster)
+**monster_generic** with `models/loader.mdl` model.
+
+
+### monster_osprey (COsprey)
+Spawn these entities:
+```
+monster_human_medic_ally
+monster_hwgrunt
+monster_male_assassin
+monster_human_grunt
+monster_human_grunt_ally
+```
+Plus, uses the following resources:
+```
+models/dead_osprey.mdl
+models/hlclassic/osprey.mdl
+models/osprey.mdl
+models/osprey_enginegibs.mdl
+models/osprey_tailgibs.mdl
+sound/apache/ap_rotor4.wav
+sound/weapons/mortarhit.wav
+sprites/fexplo.spr
+sprites/rope.spr
+```
+
+
+### monster_otis (COtis)
+```
+models/otis.mdl
+models/otisf.mdl
+models/shell.mdl
+sound/barney/ba_die1.wav
+sound/barney/ba_die2.wav
+sound/barney/ba_die3.wav
+sound/barney/ba_pain1.wav
+sound/barney/ba_pain2.wav
+sound/barney/ba_pain3.wav
+sound/otis/ot_attack.wav
+```
+It also uses the following sentence groups:
+```
+OT_ANSWER
+OT_ATTACK
+!OT_CUREA
+!OT_CUREB
+!OT_CUREC
+OT_HELLO
+OT_IDLE
+OT_KILL
+OT_MAD
+OT_MORTAL
+OT_OK
+OT_POK
+OT_PQUEST
+OT_QUESTION
+OT_SCARED
+OT_SHOT
+OT_SMELL
+OT_STARE
+OT_STOP
+OT_WAIT
+OT_WOUND
+```
+
+
+### monster_otis_dead (CDeadOtis)
+```
+models/otis.mdl
+```
+
+
+### monster_pitdrone (CPitdrone)
+```
+models/pit_drone.mdl
+models/pit_drone_gibs.mdl
+models/pit_drone_spike.mdl
+sound/bullchicken/bc_bite2.wav
+sound/pitdrone/pit_drone_alert1.wav
+sound/pitdrone/pit_drone_alert2.wav
+sound/pitdrone/pit_drone_alert3.wav
+sound/pitdrone/pit_drone_attack_spike1.wav
+sound/pitdrone/pit_drone_die1.wav
+sound/pitdrone/pit_drone_die2.wav
+sound/pitdrone/pit_drone_die3.wav
+sound/pitdrone/pit_drone_eat.wav
+sound/pitdrone/pit_drone_idle1.wav
+sound/pitdrone/pit_drone_idle2.wav
+sound/pitdrone/pit_drone_idle3.wav
+sound/pitdrone/pit_drone_melee_attack1.wav
+sound/pitdrone/pit_drone_melee_attack2.wav
+sound/pitdrone/pit_drone_pain1.wav
+sound/pitdrone/pit_drone_pain2.wav
+sound/pitdrone/pit_drone_pain3.wav
+sound/pitdrone/pit_drone_pain4.wav
+sound/weapons/xbow_hit1.wav
+sound/zombie/claw_miss2.wav
+sprites/pitdronespit.spr
+sprites/spike_trail.spr
+```
+
+
+### monster_rat (CRat)
+```
+models/bigrat.mdl
+```
+
+
+### monster_robogrunt (CRobotGrunt)
+```
+models/chromegibs.mdl
+models/computergibs.mdl
+models/rgrunt.mdl
+models/rgruntf.mdl
+models/shell.mdl
+models/shotgunshell.mdl
+sound/buttons/button2.wav
+sound/buttons/button3.wav
+sound/debris/beamstart14.wav
+sound/hgrunt/gr_mgun1.wav
+sound/hgrunt/gr_reload1.wav
+sound/turret/tu_die.wav
+sound/turret/tu_die2.wav
+sound/weapons/glauncher.wav
+sound/weapons/hks1.wav
+sound/weapons/hks2.wav
+sound/weapons/hks3.wav
+sound/weapons/m16_3round.wav
+sound/weapons/sbarrel1.wav
+sound/zombie/claw_miss2.wav
+```
+It also uses the following sentence groups:
+```
+RB_ALERT
+RB_ANSWER
+RB_CHECK
+RB_CLEAR
+RB_GREN
+RB_IDLE
+RB_MONST
+RB_QUEST
+RB_TAUNT
+RB_THROW
+```
+
+
+### monster_robogrunt_dead (CDeadRobotGrunt)
+```
+models/rgrunt.mdl
+```
+
+
+### monster_robogrunt_repel (CRobotGruntRepel)
+**monster_robogrunt** entity, plus:
+```
+sprites/rope.spr
+```
+
+
+### monster_satchel (CSatchelCharge)
+```
+models/grenade.mdl
+sound/weapons/g_bounce1.wav
+sound/weapons/g_bounce2.wav
+sound/weapons/g_bounce3.wav
+```
+
+
 
 ## Projectiles
 
@@ -979,7 +1398,25 @@ sprites/smoke.spr
 ```
 
 
-### nihilanth_energy_ball
+### kingpin_crawler_beam (CKingpinCrawlerBeam)
+```
+sound/debris/beamstart14.wav
+sprites/lgtning.spr
+sprites/muz7.spr
+```
+
+
+### kingpin_plasma_ball (CKingpinPlasmaBall)
+```
+sound/kingpin/kingpin_seeker_amb.wav
+sound/tor/tor-staff-discharge.wav
+sprites/laserbeam.spr
+sprites/nhth1.spr
+sprites/shockwave.spr
+```
+
+
+### nihilanth_energy_ball (CNihilanthHVR)
 ```
 sound/debris/zap4.wav
 sound/weapons/electro4.wav
