@@ -1773,7 +1773,7 @@ sprites/tele1.spr
 sprites/xspark4.spr
 ```
 
-]
+
 ### shock_beam (CShockEffect)
 ```
 models/shock_effect.mdl
