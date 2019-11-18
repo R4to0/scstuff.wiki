@@ -1346,17 +1346,360 @@ sound/weapons/g_bounce3.wav
 ```
 
 
+### monster_scientist (CScientist)
+```
+models/hlclassic/scientist.mdl
+models/scientist.mdl
+sound/scientist/sci_pain1.wav
+sound/scientist/sci_pain2.wav
+sound/scientist/sci_pain3.wav
+sound/scientist/sci_pain4.wav
+sound/scientist/sci_pain5.wav
+sound/scientist/scream01.wav
+sound/scientist/scream02.wav
+sound/scientist/scream05.wav
+sound/scientist/scream07.wav
+sound/scientist/scream14.wav
+sound/scientist/scream21.wav
+sound/scientist/scream22.wav
+```
+
+It also uses the following sentence groups:
+```
+SC_ANSWER
+!SC_CUREA
+!SC_CUREB
+!SC_CUREC
+SC_DEADALLY
+SC_FEAR
+SC_HEAL
+SC_HELLO
+SC_IDLE
+SC_MORTAL
+SC_OK
+SC_PHELLO
+SC_PIDLE
+SC_PLFEAR
+SC_POK
+SC_PQUEST
+SC_QUESTION
+SC_REVIVE
+SC_SCARED
+SC_SCREAM
+SC_SMELL
+SC_STARE
+SC_STOP
+SC_WAIT
+SC_WOUND
+```
+
+
+### monster_scientist_dead (CDeadScientist)
+```
+models/hlclassic/scientist.mdl
+models/scientist.mdl
+```
+
+
+### monster_sentry (CSentry)
+```
+models/chromegibs.mdl
+models/computergibs.mdl
+models/sentry.mdl
+sound/debris/beamstart14.wav
+sound/debris/metal6.wav
+sound/turret/tu_active2.wav
+sound/turret/tu_alert.wav
+sound/turret/tu_deploy.wav
+sound/turret/tu_die.wav
+sound/turret/tu_die2.wav
+sound/turret/tu_die3.wav
+sound/turret/tu_ping.wav
+sound/turret/tu_search.wav
+sound/turret/tu_spindown.wav
+sound/turret/tu_spinup.wav
+sound/weapons/hks_hl3.wav
+```
+
+
+### monster_shockroach (CShockRoach)
+```
+models/w_shock_rifle.mdl
+sound/shockroach/shock_bite.wav
+sound/shockroach/shock_die.wav
+sound/shockroach/shock_flinch.wav
+sound/shockroach/shock_idle1.wav
+sound/shockroach/shock_idle2.wav
+sound/shockroach/shock_idle3.wav
+sound/shockroach/shock_jump1.wav
+sound/shockroach/shock_jump2.wav
+sound/shockroach/shock_walk.wav
+sound/weapons/shock_discharge.wav
+sprites/blueflare1.spr
+```
+
+
+### monster_shocktrooper (CShocktrooper)
+**monster_shockroach**, **shock_beam** and **sporegrenade** entities, plus:
+```
+models/strooper.mdl
+models/strooper_gibs.mdl
+sound/shocktrooper/shock_fire.wav
+sound/shocktrooper/shock_trooper_die1.wav
+sound/shocktrooper/shock_trooper_die2.wav
+sound/shocktrooper/shock_trooper_die3.wav
+sound/shocktrooper/shock_trooper_pain1.wav
+sound/shocktrooper/shock_trooper_pain2.wav
+sound/shocktrooper/shock_trooper_pain4.wav
+sound/shocktrooper/shock_trooper_pain5.wav
+sound/zombie/claw_miss2.wav
+sprites/muzzle_shock.spr
+```
+
+
+### monster_sitting_scientist (CSittingScientist)
+```
+models/hlclassic/scientist.mdl
+models/scientist.mdl
+```
+
+
+### monster_snark (CSqueakGrenade)
+```
+models/hlclassic/w_squeak.mdl
+models/w_squeak.mdl
+sound/common/bodysplat.wav
+sound/squeek/sqk_blast1.wav
+sound/squeek/sqk_deploy1.wav
+sound/squeek/sqk_die1.wav
+sound/squeek/sqk_hunt1.wav
+sound/squeek/sqk_hunt2.wav
+sound/squeek/sqk_hunt3.wav
+```
+
+
+### monster_sqknest (CSqkNest)
+**monster_snark** entity, plus:
+```
+models/fleshgibs.mdl
+models/w_sqknest.mdl
+sound/debris/bustflesh1.wav
+sound/debris/bustflesh2.wav
+sound/debris/flesh1.wav
+sound/debris/flesh2.wav
+sound/debris/flesh3.wav
+sound/debris/flesh5.wav
+sound/debris/flesh6.wav
+sound/debris/flesh7.wav
+```
+
+
+### monster_stukabat (CStukabat)
+```
+models/stukabat.mdl
+sound/headcrab/hc_headbite.wav
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+```
+
+
+### monster_tentacle (CTentacle)
+```
+models/hlclassic/tentacle2.mdl
+models/tentacle2.mdl
+sound/ambience/flies.wav
+sound/ambience/squirm2.wav
+sound/player/pl_dirt1.wav
+sound/player/pl_dirt2.wav
+sound/player/pl_dirt3.wav
+sound/player/pl_dirt4.wav
+sound/player/pl_dirt5.wav
+sound/player/pl_dirt6.wav
+sound/player/pl_dirt7.wav
+sound/player/pl_dirt8.wav
+sound/player/pl_slosh1.wav
+sound/player/pl_slosh2.wav
+sound/player/pl_slosh3.wav
+sound/player/pl_slosh4.wav
+sound/tentacle/te_alert1.wav
+sound/tentacle/te_alert2.wav
+sound/tentacle/te_flies1.wav
+sound/tentacle/te_move1.wav
+sound/tentacle/te_move2.wav
+sound/tentacle/te_roar1.wav
+sound/tentacle/te_roar2.wav
+sound/tentacle/te_search1.wav
+sound/tentacle/te_search2.wav
+sound/tentacle/te_sing1.wav
+sound/tentacle/te_sing2.wav
+sound/tentacle/te_squirm2.wav
+sound/tentacle/te_strike1.wav
+sound/tentacle/te_strike2.wav
+sound/tentacle/te_swing1.wav
+sound/tentacle/te_swing2.wav
+```
+
+
+### monster_tentaclemaw (CTentacleMaw)
+```
+models/maw.mdl
+```
+
+
+### monster_torch_ally_repel (CHGruntOp4TorchRepel)
+**monster_human_torch_ally** entity, plus:
+```
+models/hgrunt_torchf.mdl
+models/hgrunt_torch.mdl
+sprites/rope.spr
+```
+
+
+### monster_tripmine (CTripmineGrenade)
+```
+models/hlclassic/w_tripmine.mdl
+models/w_tripmine.mdl
+sound/weapons/mine_activate.wav
+sound/weapons/mine_charge.wav
+sound/weapons/mine_deploy.wav
+```
+
+
+### monster_turret (CTurret)
+```
+models/turret.mdl
+sound/debris/metal6.wav
+sound/turret/tu_active2.wav
+sound/turret/tu_alert.wav
+sound/turret/tu_deploy.wav
+sound/turret/tu_die.wav
+sound/turret/tu_die2.wav
+sound/turret/tu_die3.wav
+sound/turret/tu_fire1.wav
+sound/turret/tu_ping.wav
+sound/turret/tu_search.wav
+sound/turret/tu_spindown.wav
+sound/turret/tu_spinup.wav
+sprites/flare3.spr
+```
+
+
+### monster_vortigaunt (CISlave)
+```
+models/hlclassic/islave.mdl
+models/islave.mdl
+models/islavef.mdl
+sound/aslave/slv_die1.wav
+sound/aslave/slv_die2.wav
+sound/aslave/slv_pain1.wav
+sound/aslave/slv_pain2.wav
+sound/aslave/slv_word3.wav
+sound/aslave/slv_word4.wav
+sound/aslave/slv_word5.wav
+sound/aslave/slv_word7.wav
+sound/debris/zap1.wav
+sound/debris/zap4.wav
+sound/hassault/hw_shoot1.wav
+sound/headcrab/hc_headbite.wav
+sound/sprites/lgtning.spr
+sound/weapons/cbar_miss1.wav
+sound/weapons/electro4.wav
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sound/zombie/zo_pain2.wav
+```
+
+It also uses the following sentence groups:
+```
+SLV_ALERT
+SLV_IDLE
+```
+
+
+### monster_zombie (CZombie)
+```
+models/hlclassic/zombie.mdl
+models/zombie.mdl
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sound/zombie/zo_alert10.wav
+sound/zombie/zo_alert20.wav
+sound/zombie/zo_alert30.wav
+sound/zombie/zo_attack1.wav
+sound/zombie/zo_attack2.wav
+sound/zombie/zo_idle1.wav
+sound/zombie/zo_idle2.wav
+sound/zombie/zo_idle3.wav
+sound/zombie/zo_idle4.wav
+sound/zombie/zo_pain1.wav
+sound/zombie/zo_pain2.wav
+```
+
+
+### monster_zombie_barney (CZombieBarney)
+```
+models/zombie_barney.mdl
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sound/zombie/zo_alert10.wav
+sound/zombie/zo_alert20.wav
+sound/zombie/zo_alert30.wav
+sound/zombie/zo_attack1.wav
+sound/zombie/zo_attack2.wav
+sound/zombie/zo_idle1.wav
+sound/zombie/zo_idle2.wav
+sound/zombie/zo_idle3.wav
+sound/zombie/zo_idle4.wav
+sound/zombie/zo_pain1.wav
+sound/zombie/zo_pain2.wav
+```
+
+
+### monster_zombie_soldier (CZombieSoldier)
+```
+models/zombie_soldier.mdl
+sound/zombie/claw_miss1.wav
+sound/zombie/claw_miss2.wav
+sound/zombie/claw_strike1.wav
+sound/zombie/claw_strike2.wav
+sound/zombie/claw_strike3.wav
+sound/zombie/zo_alert10.wav
+sound/zombie/zo_alert20.wav
+sound/zombie/zo_alert30.wav
+sound/zombie/zo_attack1.wav
+sound/zombie/zo_attack2.wav
+sound/zombie/zo_idle1.wav
+sound/zombie/zo_idle2.wav
+sound/zombie/zo_idle3.wav
+sound/zombie/zo_idle4.wav
+sound/zombie/zo_pain1.wav
+sound/zombie/zo_pain2.wav
+```
+
+
+## Weapons
+TODO
+
 
 ## Projectiles
 
 
-### controller_energy_ball
+### controller_energy_ball (CControllerZapBall)
 ```
 sprites/xspark4.spr
 ```
 
 
-### controller_head_ball
+### controller_head_ball (CControllerHeadBall)
 ```
 sound/debris/zap4.wav
 sound/weapons/electro4.wav
@@ -1373,7 +1716,7 @@ sprites/blood_chnk.spr
 ```
 
 
-### hornet
+### hornet (CHornet)
 ```
 models/hornet.mdl
 sound/agrunt/ag_fire1.wav
@@ -1390,7 +1733,7 @@ sprites/muz1.spr
 ```
 
 
-### hvr_rocket
+### hvr_rocket (CApacheHVR)
 ```
 models/HVR.mdl
 sound/weapons/rocket1.wav
@@ -1430,6 +1773,27 @@ sprites/tele1.spr
 sprites/xspark4.spr
 ```
 
+]
+### shock_beam (CShockEffect)
+```
+models/shock_effect.mdl
+sound/weapons/shock_impact.wav
+sprites/lgtning.spr
+sprites/redflare2.spr
+```
+
+
+### sporegrenade (CSporeGrenade)
+```
+models/spore.mdl
+sound/weapons/splauncher_impact.wav
+sound/weapons/spore_hit1.wav
+sprites/glow01.spr
+sprites/pitdronespit.spr
+sprites/spore_exp_01.spr
+sprites/spore_exp_c_01.spr
+```
+
 
 ### squidspit (CSquidSpit)
 ```
@@ -1438,6 +1802,3 @@ sound/bullchicken/bc_spithit1.wav
 sound/bullchicken/bc_spithit2.wav
 sprites/bigspit.spr
 ```
-
-
-**WIP WIP WIP**
